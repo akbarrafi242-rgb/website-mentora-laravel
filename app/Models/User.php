@@ -23,6 +23,10 @@ class User extends Authenticatable
         'password',
         'phone',
         'bio',
+        'instansi',
+        'hours_learned',
+        'progress',
+        'role',
     ];
 
     /**
