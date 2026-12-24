@@ -14,17 +14,6 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::get('/test-packages', function() {
-    return 'route works';
-});
-
-Route::get('/test-participants', function() {
-    $user = \App\Models\User::find(19);
-    $mentor = \App\Models\Mentor::where('user_id', 19)->first();
-    $bookings = \App\Models\Booking::where('mentor_id', $mentor->id)->where('status', 'accepted')->with('user')->get();
-    dd($bookings);
-});
-
 // Routes yang butuh login
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [AuthController::class, 'dashboard'])->name('dashboard');
