@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Message extends Model
 {
-    protected $fillable = ['sender_id', 'receiver_id', 'booking_id', 'body'];
+    protected $fillable = ['sender_id', 'receiver_id', 'booking_id', 'body', 'attachment'];
 
     public function sender()
     {

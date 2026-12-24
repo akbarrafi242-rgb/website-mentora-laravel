@@ -3,11 +3,18 @@
 ## Deskripsi
 Mentora adalah platform yang menghubungkan mahasiswa dengan mentor berpengalaman di bidang perlombaan. Pengguna dapat memilih mentor sesuai kebutuhan perlombaan mereka.
 
-## Fitur CRUD yang Diimplementasikan
-- **Create** - Register akun pengguna baru
-- **Read** - Menampilkan data profil pengguna
-- **Update** - Mengupdate profil (username, email, no. telepon, bio, password)
-- **Delete** - Menghapus akun pengguna
+## Fitur
+**Peserta**
+- Mencari paket mentoring berdasarkan bidang lomba atau nama mentor
+- Mengirim permintaan booking, mengatur jadwal, dan membatalkan sesi
+- Chat dengan mentor, termasuk mengirim lampiran
+- Melihat riwayat sesi, serta memberi dan mengubah ulasan bintang
+
+**Mentor**
+- Dashboard berisi permintaan baru, jadwal hari ini, dan rata-rata ulasan
+- Menerima atau menolak permintaan. Sesi dibuat otomatis sesuai isi paket
+- Mengelola paket, sesi, dan profil
+- Memantau perkembangan tiap peserta
 
 ## Tech Stack
 - **Framework**: Laravel 12
@@ -17,15 +24,17 @@ Mentora adalah platform yang menghubungkan mahasiswa dengan mentor berpengalaman
 - **Local Server**: XAMPP
 - **Build Tool**: Vite
 
-## Cara Menjalankan Project
-1. Clone repository ini
-2. Copy `.env.example` menjadi `.env`
-3. Setting database di `.env`
+## Cara Menjalankan
+Perlu PHP 8.2, Composer, Node.js, dan MySQL (misalnya dari XAMPP).
+
+1. Clone repository ini, lalu jalankan `composer install`
+2. Salin `.env.example` menjadi `.env`
+3. Buat database kosong, lalu isi `DB_CONNECTION=mysql` dan `DB_DATABASE` di `.env`
 4. Jalankan `php artisan key:generate`
 5. Jalankan `php artisan migrate`
-6. Jalankan `npm install` lalu `npm run dev`
-7. Jalankan `php artisan serve`
-8. Buka `http://localhost:8000`
+6. Jalankan `php artisan storage:link` supaya foto dan lampiran bisa dibuka
+7. Jalankan `npm install` lalu `npm run dev`
+8. Di terminal lain, jalankan `php artisan serve`, lalu buka `http://127.0.0.1:8000`
 
 ## Developer
 - Nama: Rafi Akbar, Faris Rasyid Setiyono, Savira Fithry Az Zahrah

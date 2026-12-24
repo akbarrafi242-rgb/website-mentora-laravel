@@ -8,6 +8,11 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // Database lama sudah punya tabel ini dari migration sebelumnya.
+        if (Schema::hasTable('user_sessions')) {
+            return;
+        }
+
         Schema::create('user_sessions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');

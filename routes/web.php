@@ -55,4 +55,5 @@ Route::middleware('auth')->group(function () {
     Route::post('/mentor/session/{id}/activate', [AuthController::class, 'activateSession'])->name('session.activate');
     Route::post('/mentor/session/{id}/complete', [AuthController::class, 'completeSession'])->name('session.complete');
     Route::post('/mentor/{id}/review', [AuthController::class, 'reviewStore'])->name('mentor.review');
+    Route::put('/mentor/{id}/review', [AuthController::class, 'reviewUpdate'])->name('mentor.review.update');
 }); 
